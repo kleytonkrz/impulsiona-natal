@@ -1,0 +1,34 @@
+KIT CEIA INESQUECÍVEL - LANDING PAGE (TSL)
+
+ARQUIVOS
+- index.html -> a página (3 headlines com teste automático + versão curta)
+- img/       -> imagens (suba junto, na mesma pasta). Funciona na Vercel, como o Núcleo.
+
+1. EDITE O BLOCO CONFIG (topo do index.html)
+   precoBasico / precoCompleto / precoOferta -> preços (número com ponto, ex.: 14.90)
+   popup      -> true mostra o "Espera!" para quem clica no Essencial
+   valores    -> preços "de" riscados de cada item do Completo (o total soma sozinho)
+   checkout   -> os 3 links da Lowify: basico, completo e oferta (o Completo com preço do pop-up)
+   empresa    -> nome, CNPJ e contato (rodapé)
+   lead       -> "auto" sorteia A, B ou C. Achou a vencedora? troque para "A", "B" ou "C"
+   tamanho    -> "completa" (padrão), "curta" ou "auto". Teste o tamanho só depois de travar a headline
+
+2. PIXEL
+   Cole o código no espaço "COLE AQUI O PIXEL". A página já dispara:
+   ViewContent (ao abrir), CTA_click (com a posição do botão), ViuOferta, CliqueCheckout (com o plano),
+   Popup_view / Popup_aceita / Popup_recusa, Simulador, Noite_aberta,
+   Identificacao (marcou a 1ª cena do "Você já viveu alguma destas?") e
+   Compartilhar (clicou em "Mandar no WhatsApp").
+   Todos levam lead=A/B/C e tamanho=completa/curta. O Initiate Checkout oficial vem da Lowify.
+
+3. VER CADA VERSÃO
+   index.html?lead=B          -> headline B
+   index.html?v=curta         -> versão curta
+   As UTMs, o fbclid, a headline e o tamanho seguem sozinhos para o checkout.
+
+4. PROVA SOCIAL
+   A seção "Quem já jogou" fica escondida até você colocar o primeiro print real.
+   Troque os <div class="slot"> por prints (instruções no próprio HTML). Não use depoimento inventado.
+
+5. O PLANO COMPLETO (preços, bumps, upsell, criativos, cadastro na Lowify e prompts)
+   Está no documento "Kit Ceia Inesquecível — plano de lançamento".
