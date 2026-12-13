@@ -22,6 +22,7 @@ const CONFIG = {
   precoBasico: 14.90,            // ticket Essencial
   precoCompleto: 24.90,          // ticket Completo
   precoOferta: 19.90,            // Completo no pop-up de quem clicou no Essencial
+  ofertaAte: "2026-12-13",       // último dia da oferta (ano-mês-dia). Nesse dia a barra diz "só até hoje"
   popup: true,                   // false desliga o pop-up do Essencial
   // valores "de" riscados do Completo (o total soma sozinho)
   valores: { principal: 47, missao: 19.90, bingo: 19.90, mesa: 14.90, brinde: 17.90, provavel: 24.90,
@@ -108,7 +109,9 @@ h3{margin:0;font-size:19px;line-height:1.25;color:#2B1408}
 .sim img{width:160px;border-radius:12px;box-shadow:0 10px 22px rgba(122,10,28,.16);transition:transform .45s}
 .sim img.vira{transform:rotateY(90deg)}
 .sim .tx{flex:1 1 260px;display:flex;flex-direction:column;gap:10px}
-.sim .btn{align-self:flex-start;font-size:15px;padding:13px 22px;background:#1F5C3F;box-shadow:0 4px 0 #123826}
+.sim .btn{align-self:stretch;font-size:19px;padding:19px 26px;background:#C8102E;border:3px solid #F4D27A;box-shadow:0 5px 0 #8E0B21;animation:pulsacarta 1.4s ease-in-out infinite}
+@keyframes pulsacarta{0%,100%{transform:scale(1);box-shadow:0 5px 0 #8E0B21,0 0 0 0 rgba(200,16,46,.55)}50%{transform:scale(1.05);box-shadow:0 5px 0 #8E0B21,0 0 0 14px rgba(200,16,46,0)}}
+@media (prefers-reduced-motion:reduce){.sim .btn{animation:none}}
 /* passos */
 .g4{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .g3{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
@@ -264,8 +267,8 @@ h3{margin:0;font-size:19px;line-height:1.25;color:#2B1408}
 .tier .btn{width:100%}
 .extra-ck{font-size:12.5px;color:#1F5C3F;font-weight:600}
 /* garantia (padrão Safety) */
-.gar{max-width:860px;margin:44px auto 0;background:#FFF1EC;border:1px solid #F2D6CC;border-radius:26px;padding:34px 40px;display:grid;grid-template-columns:250px 1fr;gap:38px;align-items:center}
-.selo7{width:250px;height:auto}
+.gar{max-width:860px;margin:44px auto 0;background:#FFF1EC;border:1px solid #F2D6CC;border-radius:26px;padding:34px 40px;display:grid;grid-template-columns:1fr;gap:18px;text-align:center;align-items:center}
+.selo7{width:100%;max-width:560px;height:auto;margin:0 auto}
 .gar-tx h3{font-size:clamp(26px,3vw,32px);font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
 .gar-tx p{margin:0;font-size:15.5px;line-height:1.6;color:#4A2A18}
 .gi{font-size:12.5px;font-weight:700;color:#7A0A1C}
@@ -337,13 +340,13 @@ body.curta .so-completa{display:none!important}
  .extras,.extras-t,.abre{margin-left:0}
  .sim{padding:20px}.sim img{width:130px}
  .tiers{grid-template-columns:1fr;gap:34px}.tier.full{order:-1}.tier.lite{margin-top:0}
- .gar{grid-template-columns:1fr;text-align:center;padding:30px 22px 28px;gap:18px}.selo7{width:min(240px,70vw);margin:0 auto}
+ .gar{padding:18px 10px 26px}
  .fx{justify-content:space-between}
 }
 </style>
 </head>
 <body>
-<div class="barra" id="barra"><span id="dias">Oferta de Natal</span><span>Receba no WhatsApp na hora</span></div>
+<div class="barra" id="barra"><span id="dias"><b>Garanta a diversão do Natal!</b></span></div>
 
 <section class="sec creme hero" style="padding-top:56px">
 <div class="wrap row">
@@ -370,7 +373,7 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
 </div>
 <div class="col" data-foco=".045">
 <img class="hero-img" src="img/hero.webp" alt="Família jogando Amigo ou Inimigo? Secreto na ceia de Natal" width="1400" height="933" fetchpriority="high">
-<p class="nota">Produto digital: você recebe os PDFs no WhatsApp e imprime em casa. Imagem ilustrativa.</p>
+<p class="nota">Kit digital em PDF: receba no WhatsApp e imprima em casa.</p>
 </div>
 </div>
 </section>
@@ -474,7 +477,7 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
 <div class="cab rv"><h2>Você cuida da ceia. <em>A gente cuida da diversão.</em></h2><p>Escolha o seu kit. Custa menos que um presente de amigo secreto, com pagamento único, e chega no seu WhatsApp na hora.</p></div>
 <div class="tiers">
 <div class="tier lite rv">
-<img class="tk kit" src="img/f-baralho.webp" alt="Baralho do Amigo ou Inimigo? Secreto com 4 cartas" loading="lazy"><span class="ilus">Imagem ilustrativa: você recebe o PDF para imprimir.</span>
+<img class="tk kit" src="img/f-baralho.webp" alt="Baralho do Amigo ou Inimigo? Secreto com 4 cartas" loading="lazy">
 <h3>Essencial</h3>
 <p class="note" style="margin-top:-8px">O jogo do amigo secreto da família, dos amigos ou da firma</p>
 <span class="preco">R$ <span data-preco="basico"></span></span>
@@ -482,25 +485,22 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
 <ul class="ck"><li>Jogo Amigo ou Inimigo? Secreto (cartas + regras)</li><li>Versão colorida e econômica do jogo</li><li>Acesso no WhatsApp na hora</li></ul>
 <ul class="no"><li>Sem os 8 jogos da noite</li><li>Sem o guia e o cronograma</li><li>Sem os 10 bônus</li></ul>
 <a class="btn ghost cfg-ck" data-ck="basico" data-cta data-pos="essencial" href="#">Quero só o Essencial</a>
-<span class="gi">Garantia incondicional de 7 dias</span>
 </div>
 <div class="tier full rv">
 <span class="ribbon">MAIS ESCOLHIDO</span>
-<img class="tk kit" src="img/f-kit.webp" alt="Kit Ceia Inesquecível Completo: cartas, guia, bingo, envelopes e certificado" loading="lazy"><span class="ilus">Imagem ilustrativa: você recebe os PDFs para imprimir.</span>
+<img class="tk kit" src="img/f-kit.webp" alt="Kit Ceia Inesquecível Completo: cartas, guia, bingo, envelopes e certificado" loading="lazy">
 <h3>Kit Ceia Inesquecível Completo</h3>
 <div class="tot"><span>Valor somado</span><span class="de">R$ <span class="cfg-total"></span></span></div>
 <span class="preco">R$ <span data-preco="completo"></span></span>
 <p class="note">Pagamento único · Pix ou cartão</p>
 <ul class="ck"><li><b>Amigo ou Inimigo? Secreto</b></li><li>8 jogos para a noite inteira</li><li>Guia com cronograma das 19h à meia-noite</li><li>Versão econômica de todos os jogos</li><li>Acesso no WhatsApp na hora</li></ul>
 <a class="btn pulsa cfg-ck" data-ck="completo" data-cta data-pos="completo" href="#" style="font-size:18px;padding:18px">QUERO O KIT COMPLETO</a>
-<span class="gi">Garantia incondicional de 7 dias</span>
 </div>
 </div>
 <div class="gar rv" data-foco=".03">
-<img class="selo7" src="img/selo-7-dias.webp" alt="7 dias de garantia" width="685" height="619" loading="lazy">
+<img class="selo7" src="img/selo-garantia-kit.webp" alt="7 dias de garantia do Kit Ceia Inesquecível" width="1100" height="733" loading="lazy">
 <div class="gar-tx">
-<h3>Garantia de 7 dias</h3>
-<p>Use o kit na sua ceia. Se não for para você, é só pedir pelo WhatsApp ou pelo e-mail e devolvemos <b>100% do valor</b>, sem precisar explicar o motivo. O prazo conta a partir da compra e vale para os dois kits.</p>
+<p>Não gostou? Peça em até 7 dias pelo WhatsApp ou e-mail e devolvemos <b>100% do valor</b>.</p>
 </div>
 </div>
 </div>
@@ -543,9 +543,9 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
   document.getElementById('up-dif').textContent=brl(CONFIG.precoOferta-CONFIG.precoBasico);
   document.querySelectorAll('.cfg-empresa').forEach(function(e){e.textContent=CONFIG.empresa});
 
-  /* dias para o Natal (contagem real) */
-  (function(){var h=new Date(),n=new Date(h.getFullYear(),11,25),df=Math.ceil((n-new Date(h.getFullYear(),h.getMonth(),h.getDate()))/864e5),d=document.getElementById('dias');
-   if(df>1)d.innerHTML='Faltam <b>'+df+' dias</b> para o Natal';else if(df===1)d.innerHTML='<b>O Natal é amanhã.</b> Imprima hoje';else if(df===0)d.innerHTML='<b>Hoje é Natal!</b> Ainda dá tempo';})();
+  /* barra do topo: "só até hoje" aparece apenas na data de CONFIG.ofertaAte */
+  (function(){var h=new Date(),p=function(n){return ('0'+n).slice(-2)},hoje=h.getFullYear()+'-'+p(h.getMonth()+1)+'-'+p(h.getDate());
+   if(hoje===CONFIG.ofertaAte)document.getElementById('dias').innerHTML='<b>Oferta só até hoje!</b> Garanta a diversão do Natal';})();
 
   /* links de checkout: UTMs, fbclid e a variante seguem para a Lowify */
   var KEY='kc_qp';function qs(){var s=location.search;try{if(s&&s.length>1)sessionStorage.setItem(KEY,s);else s=sessionStorage.getItem(KEY)||''}catch(e){}return s||''}
