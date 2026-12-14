@@ -17,9 +17,11 @@
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1831839864784415');
-fbq('track','PageView');
+/* o PageView é enviado pelo pixel da LowTrack, logo abaixo */
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1831839864784415&ev=PageView&noscript=1"></noscript>
+<!-- LowTrack: pixel "Kit Ceia Inesquecível" (marca o IC no clique em link para pay.lowify.com.br) -->
+<script>window.pixelId="lt_px_57621793c042";var a=document.createElement("script");a.setAttribute("async","");a.setAttribute("defer","");a.setAttribute("src","https://lowtrack.com.br/pixel.js");document.head.appendChild(a);</script>
 <!-- ======================================================================== -->
 <script>
 /* ============ CONFIGURAÇÃO: edite só aqui ============ */
@@ -532,7 +534,7 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
 <h3 id="up-t">Por só mais R$ <span id="up-dif"></span>, leve a noite inteira</h3>
 <p>Leve o <b>Kit Completo por R$ <span data-preco="oferta"></span></b> em vez de R$ <span data-preco="completo"></span>: o Amigo ou Inimigo? Secreto, mais 8 jogos para a ceia, o guia com o cronograma e a versão econômica de tudo.</p>
 <a class="btn pulsa" id="up-sim" href="#">SIM, QUERO O COMPLETO</a>
-<button class="nao" id="up-nao" type="button">Não, quero só o Essencial por R$ <span data-preco="basico"></span></button>
+<a class="nao" id="up-nao" href="#">Não, quero só o Essencial por R$ <span data-preco="basico"></span></a>
 </div>
 </div>
 <div id="lb" role="dialog" aria-label="Imagem ampliada"><img alt=""></div>
@@ -558,6 +560,7 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
   function link(base){var u;try{u=new URL(base)}catch(e){return base}var q=new URLSearchParams(qs());q.forEach(function(v,k){if(k==='v'||k==='lead')return;if(!u.searchParams.has(k))u.searchParams.set(k,v)});u.searchParams.set('lead',window.LEAD);u.searchParams.set('tamanho',window.TAM);return u.toString()}
   document.querySelectorAll('.cfg-ck').forEach(function(a){a.href=link(CONFIG.checkout[a.dataset.ck])});
   document.getElementById('up-sim').href=link(CONFIG.checkout.oferta);
+  document.getElementById('up-nao').href=link(CONFIG.checkout.basico);
 
   /* eventos do pixel */
   function ev(n,extra){var o={lead:window.LEAD,tamanho:window.TAM};for(var k in extra)o[k]=extra[k];try{if(window.fbq)fbq('trackCustom',n,o);if(window.gtag)gtag('event',n,o)}catch(e){}}
@@ -573,8 +576,11 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
 
   /* pop-up de quem clica no Essencial */
   var up=document.getElementById('up'),lite=document.querySelector('[data-ck="basico"]');
-  lite.addEventListener('click',function(e){if(!CONFIG.popup)return;e.preventDefault();up.classList.add('on');ev('Popup_view')});
-  document.getElementById('up-nao').addEventListener('click',function(){ev('Popup_recusa');location.href=lite.href});
+  /* com o pop-up ligado este botão não é link: o IC só conta quando a pessoa sai para o checkout */
+  if(CONFIG.popup){lite.removeAttribute('href');lite.setAttribute('role','button');lite.tabIndex=0;lite.style.cursor='pointer';
+    lite.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();lite.click()}})}
+  lite.addEventListener('click',function(){if(!CONFIG.popup)return;up.classList.add('on');ev('Popup_view')});
+  document.getElementById('up-nao').addEventListener('click',function(){ev('Popup_recusa')});
   document.getElementById('up-sim').addEventListener('click',function(){ev('Popup_aceita')});
   up.addEventListener('click',function(e){if(e.target===up)up.classList.remove('on')});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){up.classList.remove('on');lb.classList.remove('on')}});
