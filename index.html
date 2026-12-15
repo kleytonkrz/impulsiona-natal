@@ -30,7 +30,6 @@ const CONFIG = {
   precoBasico: 14.90,            // ticket Essencial
   precoCompleto: 24.90,          // ticket Completo
   precoOferta: 19.90,            // Completo no pop-up de quem clicou no Essencial
-  ofertaAte: "2026-12-13",       // último dia da oferta (ano-mês-dia). Nesse dia a barra diz "só até hoje"
   popup: true,                   // false desliga o pop-up do Essencial
   // valores "de" riscados do Completo (o total soma sozinho)
   valores: { principal: 47, missao: 19.90, bingo: 19.90, mesa: 14.90, brinde: 17.90, provavel: 24.90,
@@ -41,7 +40,7 @@ const CONFIG = {
     completo: "https://pay.lowify.com.br/checkout?product_id=0CRGrF",
     oferta: "https://pay.lowify.com.br/checkout?product_id=0CRGrF&offer_slug=fa196109"
   },
-  empresa: "[SUA EMPRESA · CNPJ · CONTATO]",
+  empresa: "",  // contato de suporte no rodapé, ex.: "Suporte: (11) 90000-0000"
   lead: "auto",       // "auto" sorteia A, B ou C para cada pessoa. Achou a vencedora? troque para "A", "B" ou "C"
   tamanho: "completa" // "completa", "curta" ou "auto" (sorteia). Teste só depois de travar a headline
 };
@@ -522,7 +521,7 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
 </div>
 </section>
 
-<footer>Kit Ceia Inesquecível · Produto digital · Proibida a revenda · <span class="cfg-empresa"></span></footer>
+<footer>Kit Ceia Inesquecível · Produto digital · Proibida a revenda<span class="cfg-empresa"></span></footer>
 
 <div class="fade" id="fade" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="fx" id="fx"><p>A partir de<b>R$ <span data-preco="basico"></span></b></p><a href="#oferta" class="btn" data-cta data-pos="barra">QUERO O MEU KIT DA CEIA</a></div>
@@ -549,11 +548,12 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
   var tot=0;for(var k in CONFIG.valores)tot+=CONFIG.valores[k];
   document.querySelectorAll('.cfg-total').forEach(function(e){e.textContent=brl(tot)});
   document.getElementById('up-dif').textContent=brl(CONFIG.precoOferta-CONFIG.precoBasico);
-  document.querySelectorAll('.cfg-empresa').forEach(function(e){e.textContent=CONFIG.empresa});
+  document.querySelectorAll('.cfg-empresa').forEach(function(e){e.textContent=CONFIG.empresa?' · '+CONFIG.empresa:''});
 
-  /* barra do topo: "só até hoje" aparece apenas na data de CONFIG.ofertaAte */
-  (function(){var h=new Date(),p=function(n){return ('0'+n).slice(-2)},hoje=h.getFullYear()+'-'+p(h.getMonth()+1)+'-'+p(h.getDate());
-   if(hoje===CONFIG.ofertaAte)document.getElementById('dias').innerHTML='<b>Oferta só até hoje!</b> Garanta o seu Kit Ceia Inesquecível';})();
+  /* barra do topo: a data e os dias para o Natal se atualizam sozinhos, de 1 a 25 de dezembro */
+  (function(){var h=new Date(),d=h.getDate();if(h.getMonth()!==11||d>25)return;
+   var f=25-d,t=f>1?'Faltam '+f+' dias para o Natal':f===1?'Falta 1 dia para o Natal':'É Natal!';
+   document.getElementById('dias').innerHTML='<b>Oferta só até hoje, '+('0'+d).slice(-2)+'/12!</b> '+t;})();
 
   /* links de checkout: UTMs, fbclid e a variante seguem para a Lowify */
   var KEY='kc_qp';function qs(){var s=location.search;try{if(s&&s.length>1)sessionStorage.setItem(KEY,s);else s=sessionStorage.getItem(KEY)||''}catch(e){}return s||''}
