@@ -103,7 +103,7 @@ h3{margin:0;font-size:19px;line-height:1.25;color:#2B1408}
 /* dor */
 .ad{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:36px}
 .ad figure{margin:0;background:#FBF6EE;border-radius:18px;padding:52px 16px 18px;position:relative;display:flex;flex-direction:column;gap:12px}
-.ad img{height:210px;width:100%;object-fit:contain}
+.ad img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px}
 .ad figcaption{font-size:14.5px;font-weight:600;text-align:center}
 .rot{position:absolute;top:14px;left:14px;font-size:11px;font-weight:700;letter-spacing:.1em;padding:6px 11px;border-radius:999px;color:#fff}
 .pontos{display:flex;flex-direction:column;gap:14px}
@@ -285,7 +285,7 @@ h3{margin:0;font-size:19px;line-height:1.25;color:#2B1408}
 .gar-tx p{margin:0;font-size:15.5px;line-height:1.6;color:#4A2A18}
 .gi{font-size:12.5px;font-weight:700;color:#7A0A1C}
 .tier .kit,.tier.full .kit{max-height:none;width:100%;height:auto;border-radius:16px;box-shadow:0 12px 28px rgba(122,10,28,.14)}
-.tier.lite .kit{aspect-ratio:1/1;object-fit:cover}
+.tier.lite .kit{aspect-ratio:1/1;object-fit:cover}.tier.full .kit{aspect-ratio:3/2}
 .ilus{font-size:11.5px;color:#8A7868;margin-top:-6px}
 /* certificado antigo */
 .cert{max-width:760px;margin:44px auto 0;background:#FFFCF5;border:2px solid #C9971C;border-radius:6px;padding:10px;position:relative}
@@ -344,7 +344,7 @@ body.curta .so-completa{display:none!important}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn.pulsa,.link-suave span{animation:none}}
 @media (max-width:760px){
  .sec{padding:60px 20px}.row{gap:30px}.cab{margin-bottom:28px}
- .ad{gap:10px}.ad figure{padding:44px 10px 14px}.ad img{height:140px}.ad figcaption{font-size:13px}
+ .ad{gap:10px}.ad figure{padding:44px 10px 14px}.ad img{height:auto}.ad figcaption{font-size:13px}
  .item{grid-template-columns:1fr}.tl:before{display:none}
  .hora{flex-direction:row;justify-content:flex-start;padding:0 0 10px;gap:10px}.hora span{max-width:none}
  .card,.item:nth-child(even) .card{flex-direction:column;align-items:stretch;padding:20px;gap:16px;margin-bottom:30px}
@@ -410,8 +410,8 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
 <div class="estreito">
 <div class="cab rv"><h2>Não é falta de amor. <em>É falta de roteiro.</em></h2></div>
 <div class="ad rv" data-foco=".04">
-<figure><span class="rot" style="background:#8A7868">SEM ROTEIRO</span><img src="img/antes.webp" alt="Família na ceia, cada um no celular" loading="lazy" class="zoom"><figcaption>Cada um no seu celular antes da meia-noite</figcaption></figure>
-<figure><span class="rot" style="background:#1F5C3F">COM O KIT</span><img src="img/depois.webp" alt="Família brindando e rindo junta" loading="lazy" class="zoom"><figcaption>A família inteira na mesma brincadeira</figcaption></figure>
+<figure><span class="rot" style="background:#8A7868">SEM ROTEIRO</span><img src="img/antes.webp" alt="Família depois da ceia, cada um no celular e o tio cochilando" loading="lazy" class="zoom"><figcaption>Cada um no seu celular antes da meia-noite</figcaption></figure>
+<figure><span class="rot" style="background:#1F5C3F">COM O KIT</span><img src="img/depois.webp" alt="A mesma família em roda, rindo com as cartas do Amigo ou Inimigo? Secreto" loading="lazy" class="zoom"><figcaption>A família inteira na mesma brincadeira</figcaption></figure>
 </div>
 <div class="pontos rv"><div class="ponto"><span class="num">1</span><span>Toda família quer de volta o Natal de antigamente, com todo mundo na mesa até tarde. Hoje são as crianças no celular e os adultos na TV.</span></div><div class="ponto"><span class="num">2</span><span>Mas ninguém tem tempo de planejar a noite no meio da correria de dezembro.</span></div><div class="ponto"><span class="num">3</span><span>E brincadeira nova e estranha ninguém quer fazer: a tia trava, o tio reclama.</span></div><div class="ponto"><span class="num">4</span><span>Só que o que a família já faz, como o amigo secreto, o brinde e a meia-noite, ninguém recusa.</span></div><div class="ponto"><span class="num">5</span><span>Então o jeito mais fácil de animar a ceia é transformar esses momentos em jogo.</span></div></div>
 <p class="crenca rv">A ceia animada não vem de brincadeira nova. <b>Vem de transformar em jogo o que a sua família já faz.</b> Esse é o <b>Método Ritual em Jogo</b>: cada jogo entra num momento que a ceia já tem, das 19h à meia-noite, começando pelo amigo secreto.</p>
@@ -489,7 +489,7 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
 <div class="cab rv"><h2>Você cuida da ceia. <em>A gente cuida da diversão.</em></h2><p>Escolha o seu Kit Ceia Inesquecível. Custa menos que um presente de amigo secreto, com pagamento único, e chega no seu WhatsApp na hora.</p></div>
 <div class="tiers">
 <div class="tier lite rv">
-<img class="tk kit" src="img/f-baralho.webp" alt="Baralho do Amigo ou Inimigo? Secreto com 4 cartas" loading="lazy">
+<img class="tk kit" src="img/f-baralho.webp" alt="As 12 cartas do Amigo ou Inimigo? Secreto impressas e recortadas" loading="lazy">
 
 <h3>Kit Ceia Inesquecível Essencial</h3>
 <p class="note" style="margin-top:-8px">O jogo do amigo secreto da família, dos amigos ou da firma</p>
@@ -501,7 +501,7 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
 </div>
 <div class="tier full rv">
 <span class="ribbon">MAIS ESCOLHIDO</span>
-<img class="tk kit" src="img/f-kit.webp" alt="Kit Ceia Inesquecível Completo: cartas, guia, bingo, envelopes e certificado" loading="lazy">
+<img class="tk kit" src="img/f-kit.webp" alt="Kit Completo impresso: os 9 jogos recortados sobre a mesa" loading="lazy">
 
 <h3>Kit Ceia Inesquecível Completo</h3>
 <div class="tot"><span>Valor somado</span><span class="de">R$ <span class="cfg-total"></span></span></div>
