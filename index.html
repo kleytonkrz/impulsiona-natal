@@ -35,6 +35,7 @@ const CONFIG = {
   precoCompleto: 24.90,          // ticket Completo
   precoOferta: 19.90,            // Completo no pop-up de quem clicou no Essencial
   popup: true,                   // false desliga o pop-up do Essencial
+  tour: true,                    // teste: o botão do topo desce passando pela página (false = pula direto)
   // valores "de" riscados do Completo (o total soma sozinho)
   valores: { principal: 25, missao: 9.90, bingo: 9.90, mesa: 7.90, brinde: 9.90, provavel: 12.90,
              chef: 9.90, caca: 12.90, capsula: 7.90, guia: 12.90, eco: 7.90 },
@@ -596,8 +597,8 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
   ['wheel','touchstart','keydown','pointerdown'].forEach(function(n){addEventListener(n,cancela,{passive:true})});
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"][data-cta],a[data-suave]');if(!a)return;var alvo=document.querySelector(a.getAttribute('href'));if(!alvo)return;e.preventDefault();cancela();
     var de=scrollY,para=Math.max(0,alvo.getBoundingClientRect().top+scrollY-8),dist=Math.abs(para-de);if(RM||dist<2){scrollTo(0,para);return}
-    var dur=Math.min(1000,330+dist*0.33),t0=null;function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
-    function passo(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/dur);scrollTo(0,de+(para-de)*ease(k));if(k<1)raf=requestAnimationFrame(passo);else raf=0}raf=requestAnimationFrame(passo)});
+    var tour=CONFIG.tour&&a.dataset.pos==='hero'&&para>de;var dur=tour?Math.max(2500,Math.min(4500,dist*0.45)):Math.min(1000,330+dist*0.33),t0=null;if(tour)ev('Tour_inicio',{dist:Math.round(dist)});function ease(t){return tour?(1-Math.cos(Math.PI*t))/2:(t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2)}
+    function passo(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/dur);if(tour)para=Math.max(0,alvo.getBoundingClientRect().top+scrollY-8);scrollTo(0,de+(para-de)*ease(k));if(k<1)raf=requestAnimationFrame(passo);else raf=0}raf=requestAnimationFrame(passo)});
 
   /* barra fixa (depois do topo, some na oferta) e desfoque na base da tela */
   var fx=document.getElementById('fx'),fade=document.getElementById('fade'),hero=document.querySelector('.hero'),of=document.getElementById('oferta');
