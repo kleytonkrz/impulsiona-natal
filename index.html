@@ -45,6 +45,7 @@ const CONFIG = {
     completo: "https://pay.lowify.com.br/checkout?product_id=0CRGrF",
     oferta: "https://pay.lowify.com.br/checkout?product_id=0CRGrF&offer_slug=fa196109"
   },
+  clarity: "",  // ID do projeto no Microsoft Clarity (mapa de calor); vazio = desligado
   empresa: "",  // contato de suporte no rodapé, ex.: "Suporte: (11) 90000-0000"
   lead: "auto",       // "auto" sorteia A, B ou C para cada pessoa. Achou a vencedora? troque para "A", "B" ou "C"
   tamanho: "completa" // "completa", "curta" ou "auto" (sorteia). Teste só depois de travar a headline
@@ -579,6 +580,15 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
   zap.addEventListener('click',function(){ev('Compartilhar')});
   (function(){var n=0,t=setInterval(function(){if(window.fbq){clearInterval(t);try{fbq('track','ViewContent',{content_name:'Kit Ceia Inesquecivel',lead:window.LEAD,tamanho:window.TAM})}catch(e){}}else if(++n>40)clearInterval(t)},150)})();
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cta]');if(a)ev('CTA_click',{pos:a.dataset.pos});if(e.target.closest&&e.target.closest('.cfg-ck,#up-sim'))ev('CliqueCheckout',{plano:(e.target.closest('.cfg-ck')||{dataset:{ck:'oferta'}}).dataset.ck})},true);
+  /* profundidade de rolagem e seções vistas (aparecem no Gerenciador de Eventos da Meta) */
+  (function(){var feitos={},mx=0;function marca(n){if(!feitos[n]){feitos[n]=1;ev(n)}}
+    function prof(){var h=document.documentElement.scrollHeight-innerHeight;if(h<=0)return;var p=Math.round(scrollY/h*100);if(p>mx)mx=p;[25,50,75,90].forEach(function(l){if(mx>=l)marca('Rolou_'+l)})}
+    addEventListener('scroll',prof,{passive:true});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){marca('Secao_'+e.target.dataset.sn);io.unobserve(e.target)}})},{threshold:.25});
+    document.querySelectorAll('section').forEach(function(x,i){x.dataset.sn=(i+1)+'_'+(x.id||'sec');io.observe(x)});
+  })();
+  /* mapa de calor (Microsoft Clarity): preencha CONFIG.clarity com o ID do projeto */
+  if(CONFIG.clarity){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script",CONFIG.clarity)}
   var viu=false;new IntersectionObserver(function(es){if(!viu&&es[0].isIntersecting){viu=true;ev('ViuOferta')}},{threshold:.3}).observe(document.getElementById('oferta'));
 
   /* pop-up de quem clica no Essencial */
