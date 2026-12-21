@@ -47,6 +47,7 @@ const CONFIG = {
   },
   clarity: "",  // ID do projeto no Microsoft Clarity (mapa de calor); vazio = desligado
   empresa: "",  // contato de suporte no rodapé, ex.: "Suporte: (11) 90000-0000"
+  fotos: 0,           // quantas fotos reais existem em img/real-1.webp ... real-N.webp (0 = seção desligada)
   lead: "auto",       // "auto" sorteia A, B ou C para cada pessoa. Achou a vencedora? troque para "A", "B" ou "C"
   tamanho: "completa" // "completa", "curta" ou "auto" (sorteia). Teste só depois de travar a headline
 };
@@ -356,6 +357,10 @@ body.curta .so-completa{display:none!important}
  .gar{padding:18px 10px 26px}
  .fx{justify-content:space-between}
 }
+.precoh{margin:14px 0 0;font-size:15px;line-height:1.45;color:#5A3E2C}.precoh b{color:#C8102E;font-size:17px}
+.como{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:c}.como li{counter-increment:c;background:#FBF6EE;border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.45;color:#5A3E2C}.como li:before{content:counter(c);width:30px;height:30px;border-radius:50%;background:#C8102E;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}.como b{font-size:17px;color:#2B1408}@media (max-width:760px){.como{grid-template-columns:1fr}.como li{flex-direction:row;align-items:center;gap:14px}.como li>*{display:block}.como li:before{flex:none}.como li b{display:block}}
+.tl .item.extra,.abre,.extras-t,.extras{display:none!important}
+.prat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.prat figure{margin:0;background:#FBF6EE;border-radius:18px;overflow:hidden}.prat img{width:100%;aspect-ratio:4/5;object-fit:cover}.prat figcaption{padding:12px 14px 14px;font-size:14.5px;font-weight:600;color:#2B1408;line-height:1.35}@media (max-width:760px){.prat{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.prat figcaption{font-size:13.5px;padding:10px 11px 12px}}
 </style>
 </head>
 <body>
@@ -374,14 +379,16 @@ function sorteia(chave,opcoes,cfg,param){var v=(sp.get(param)||'').toLowerCase()
  if(opcoes.indexOf(String(cfg).toLowerCase())>-1)return String(cfg).toLowerCase();
  try{v=localStorage.getItem(chave)}catch(e){v=null} if(opcoes.indexOf(v)<0){v=opcoes[Math.floor(Math.random()*opcoes.length)];try{localStorage.setItem(chave,v)}catch(e){}} return v;}
 var L=sorteia('kc_lead',['a','b','c'],CONFIG.lead,'lead').toUpperCase();
+var ADS={"01":["PARA A CEIA DE NATAL","Comida às 21h. Celular às 21h15. Conhece essa ceia?","Esse ano o amigo secreto da sua família virou jogo de cartas. Na carta OLHO NO OLHO, a avó te encara e diz: \"Esse presente é maravilhoso!\" Riu? Passa a vez."],"02":["PARA A CEIA DE NATAL","Depois da ceia, todo mundo parado olhando o celular?","Na Missão Secreta, cada um sorteia uma missão escondida e tem até a meia-noite pra cumprir sem ninguém perceber. Tipo fazer alguém dizer \"rabanada\" sem você pedir."],"03":["PARA A CEIA DE NATAL","Era pra ser sorvete… e veio feijão.","Esse ano o amigo secreto virou jogo: cada presente pode ser AMIGO ou INIMIGO, e só quem comprou sabe. As cartas decidem quem fica com a caixa suspeita."],"04":["PARA A CEIA DE NATAL","Amigo secreto da firma sem graça? Acaba em 10 minutos e ninguém lembra o que ganhou.","Esse ano tem DUELO: você desafia quem já tem presente no pedra, papel e tesoura. Ganhou, leva. Perdeu, entrega o seu."],"05":["PARA A CEIA DE NATAL","Cansou de ouvir \"E os namoradinhos?\" na ceia?","Esse ano quem pergunta é você. Na carta INTERROGA, você faz 1 pergunta de sim ou não sobre o presente… e o dono pode mentir."],"06":["PARA A CEIA DE NATAL","Criança no tablet a ceia inteira?","Esse ano o Papai Noel deixa pistas com charadas pela casa, e elas seguem uma por uma até o presente escondido. No final ainda ganham o Certificado de Detetive Oficial do Natal."],"07":["PARA A CEIA DE NATAL","Lembra quando o Natal durava a noite toda?","Dá pra ter isso de novo. Na carta SACODE, o vô sacode o presente por 5 segundos pra adivinhar se é AMIGO ou INIMIGO, e a família inteira conta junto."],"08":["PARA A CEIA DE NATAL","Sem tempo pra preparar brincadeira de Natal?","É só imprimir, recortar e jogar: 4 folhas viram 12 cartas. O presente roda a mesa e no 5º passe… BUM! Quem estiver com a vez fica com ele."],"09":["PARA A CEIA DE NATAL","Todo mundo junto na sala e ninguém conversa?","Alguém lê a carta \"Quem é mais provável de… dormir antes da meia-noite?\" e, no 3, todo mundo aponta."],"10":["PARA A CEIA DE NATAL","Você cozinha o dia todo e ninguém agradece?","Esse ano, no Brinde da Gratidão, cada um tira uma carta e agradece alguém da mesa. Tem até a carta \"Agradeça a quem preparou a ceia\". E tem versão com oração em família."],"11":["PARA A CEIA DE NATAL","Não planejou nada pra depois da ceia? Calma, ainda dá tempo.","O amigo secreto vira jogo de cartas, e o kit chega na hora no seu WhatsApp. É só imprimir em folha A4 comum, recortar e dobrar."],"12":["PARA A CEIA DE NATAL","Ceia na casa da sogra esse ano?","Esquece o refri de 2 litros. Chega com o jogo que transforma o amigo secreto da família numa disputa: cada presente pode ser AMIGO ou INIMIGO, e as cartas decidem quem fica com ele."],"13":["PARA A CEIA DE NATAL","Ano passado a ceia acabou em discussão?","Esse ano a única briga é pelo presente: na carta DUELO, você desafia quem já tem presente no pedra, papel e tesoura. Ganhou, leva. Perdeu, entrega o seu."],"14":["PARA A CEIA DE NATAL","Primeira ceia juntando a sua família e a do seu amor?","Na Mesa Misturada, plaquinhas sorteiam os lugares e cada uma traz uma pergunta pra puxar papo. Sogro do lado da tia, primo do lado do cunhado… e o gelo quebra sozinho."],"15":["PARA A CEIA DE NATAL","\"É pavê ou pacumê?\" Você já sabe todas, né?","No Bingo da Ceia, as frases que todo parente fala viram cartela. O tio fez a piada? Marca o X. Fechou a linha? Grita PAVÊ!"],"16":["PARA A CEIA DE NATAL","Odeia brincadeira de Natal que te coloca pra falar na frente de todo mundo?","No Amigo ou Inimigo? Secreto ninguém discursa: o presente roda a mesa, cada um joga uma carta e passa a vez. Quando vê, até o mais tímido tá chorando de rir."],"17":["PARA A CEIA DE NATAL","Família tão grande que nenhuma brincadeira dá conta?","O Amigo ou Inimigo? Secreto funciona com até 30 pessoas na roda: o presente passa de mão em mão, a carta decide quem fica com ele, e a casa inteira conta junto até o BUM!"],"18":["PARA A CEIA DE NATAL","Ceia só de 3 ou 4 pessoas e fica aquele silêncio?","Na Missão Secreta, cada um sorteia uma missão escondida e tem até a meia-noite pra cumprir sem ninguém perceber. Tipo fazer alguém dizer \"rabanada\" sem você pedir."],"19":["PARA A CEIA DE NATAL","Vai gastar pouco no amigo secreto esse ano? Relaxa.","No Amigo ou Inimigo? Secreto, cada presente pode ser AMIGO ou INIMIGO. Aquele pacote de pregador embrulhado no jornal vira a piada mais disputada da noite."],"20":["PARA A CEIA DE NATAL","Os avós ficam de fora quando a brincadeira é no celular?","No Amigo ou Inimigo? Secreto, as cartas são grandes e a regra é curtinha. Na carta OLHO NO OLHO, a vó encara o neto e diz: \"Esse presente é maravilhoso!\" Riu? Passa a vez."],"21":["PARA A CEIA DE NATAL","Depois da ceia, ninguém quer lavar a louça?","Dica de quem joga: resolve no DUELO! Pedra, papel e tesoura e quem perder vai pra pia. O jogo de cartas que transforma o amigo secreto numa disputa (e a louça também )."],"22":["PARA A CEIA DE NATAL","Todo ano a mesma meia no amigo secreto?","Esse ano é você quem leva a meia, como INIMIGO. Ela roda a mesa e, com a carta DEVOLVE!, a vez volta pra quem te mandou, com a meia junto. Vira a piada da noite."],"23":["PARA A CEIA DE NATAL","Achou que animar a ceia ia sair caro?","Pelo preço de um panetone, o amigo secreto da família vira jogo. Chega no WhatsApp, você imprime em casa e a noite inteira fica garantida."],"24":["PARA A CEIA DE NATAL","Se fosse você, qual presente levaria pro amigo secreto?","AMIGO: um presente bom de verdade. INIMIGO: uma zoeira bem embrulhada."],"25":["PARA A CEIA DE NATAL","Você vê a família só uma vez por ano?","Então essa noite precisa valer. Jogo na roda, risada e, no fim, cartas da Cápsula do Tempo que só podem ser abertas no próximo Natal."],"26":["PARA A CEIA DE NATAL","Quer animar a família mas não leva jeito?","No Amigo ou Inimigo? Secreto, você só lê a carta em voz alta. O resto acontece sozinho: o presente roda, a mesa conta junto e todo mundo ri."],"27":["PARA A CEIA DE NATAL","O amigo secreto da turma ficou previsível?","Esse ano ele virou jogo: cada presente pode ser AMIGO ou INIMIGO, tem DUELO no pedra-papel-tesoura e DEVOLVE! pra mandar a zoeira de volta."],"28":["PARA A CEIA DE NATAL","Os netos comem e já vão embora?","Esse ano quem comanda a ceia é a vó: ela distribui as cartas, os netos largam o celular e ninguém quer sair antes do fim do jogo."],"29":["PARA A CEIA DE NATAL","Todo ano a mesma foto posada na frente da árvore?","Esse ano a foto vai ser no meio do jogo, com a família inteira chorando de rir. O Amigo ou Inimigo? Secreto transforma o amigo secreto num momento que dá vontade de guardar."],"30":["PARA A CEIA DE NATAL","As crianças perguntam de 5 em 5 minutos se já é meia-noite?","Na Caça ao Presente, o Papai Noel deixa pistas com charadas pela casa e elas seguem uma por uma até o presente escondido. E você toma seu café em paz."]};var ac=(sp.get('utm_content')||'').match(/^\s*I(\d{2})\b/),AD=ac&&ADS[ac[1]]?ac[1]:null;
 var T=sorteia('kc_tam',['completa','curta'],CONFIG.tamanho,'v');
-window.LEAD=L;window.TAM=T;if(T==='curta')document.body.classList.add('curta');
-var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElementById('l-h1').textContent=x[1];document.getElementById('l-sub').textContent=x[2];})();
+if(AD)L='AD'+AD;window.LEAD=L;window.TAM=T;if(T==='curta')document.body.classList.add('curta');
+var x=AD?ADS[AD]:LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElementById('l-h1').textContent=x[1];document.getElementById('l-sub').textContent=x[2];})();
 </script>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px">
 <a href="#oferta" class="btn pulsa" data-cta data-pos="hero">QUERO O MEU KIT DIVERSÃO DA CEIA</a>
 <a href="#carro" class="link-suave" data-suave>Veja como funciona o Kit <span>↓</span></a>
 </div>
+<p class="precoh">O jogo Amigo ou Inimigo? Secreto a partir de <b>R$ <span data-preco="basico"></span></b> · pagamento único · chega no seu WhatsApp na hora</p>
 <div class="selos"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="#1F5C3F" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.4 1 2.5.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.3Z"/></svg>Receba no WhatsApp</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F5C3F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Imprima em casa</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F5C3F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Garantia de 7 dias</span></div>
 </div>
 <div class="col" data-foco=".045">
@@ -391,21 +398,6 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
 </div>
 </section>
 
-<section class="sec ident" id="ident">
-<div class="wrap">
-<div class="cab rv"><h2>Você já viveu alguma destas <em>no Natal?</em></h2><p>Toque nas que já aconteceram na sua família.</p></div>
-<div class="cenas rv" data-foco=".02">
-<button type="button" class="cena"><i></i>Depois da comida, cada um foi para o seu celular.</button>
-<button type="button" class="cena"><i></i>Alguém perguntou: “e os namoradinhos?”</button>
-<button type="button" class="cena"><i></i>O amigo secreto, da família ou da firma, acabou em 10 minutos e ninguém lembra o que ganhou.</button>
-<button type="button" class="cena"><i></i>As crianças pediram para ir embora antes da meia-noite.</button>
-<button type="button" class="cena"><i></i>Teve a piada do pavê. De novo.</button>
-<button type="button" class="cena"><i></i>Alguém suspirou: “antigamente o Natal durava a noite toda”.</button>
-</div>
-<p class="veredito rv"><small id="ident-n"></small>Se marcou pelo menos uma, a sua família é igual a todas as outras. <b>E este ano a sua ceia pode ser diferente.</b></p>
-<div class="naoorg rv"><p><b>Não é você quem organiza a ceia?</b> Melhor ainda: chegue com o jogo e vire o assunto da noite. Ou mande esta página para quem organiza.</p><a id="ident-zap" href="https://wa.me/" target="_blank" rel="noopener">Mandar no WhatsApp</a></div>
-</div>
-</section>
 
 <section class="sec">
 <div class="estreito">
@@ -451,15 +443,15 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
 </div>
 </section>
 
-<section class="sec so-completa">
-<div class="wrap">
-<div class="cab rv"><h2>Seu Kit Ceia Inesquecível <em>em 4 passos</em></h2><p>Do WhatsApp para a mesa. Só precisa de impressora e tesoura. Em poucos minutos as cartas estão na mesa.</p></div>
-<div class="g4 passos">
-<figure class="rv" data-foco=".05"><span class="pn">1</span><div class="pimg"><div class="cel" aria-hidden="true"><div class="cel-tela"><div class="cel-top"><i></i>Kit Ceia Inesquecível</div><div class="bolha b1">Oi! Seu kit chegou 🎄</div><div class="bolha pdf b2"><span>PDF</span>Kit Ceia.pdf</div><div class="bolha b3">Comece pelo Guia 😉</div></div></div></div><figcaption><b>Receba</b>O acesso chega no seu WhatsApp logo depois do pagamento.</figcaption></figure>
-<figure class="rv" data-foco=".05"><span class="pn">2</span><div class="pimg"><div class="imp" aria-hidden="true"><div class="imp-saida"><img class="imp-papel" src="img/p-folha.webp" alt="" loading="lazy"></div><div class="imp-corpo"><i></i><b></b></div></div></div><figcaption><b>Imprima</b>Em casa ou na gráfica rápida. 4 folhas A4 fazem 12 cartas.</figcaption></figure>
-<figure class="rv" data-foco=".05"><span class="pn">3</span><div class="pimg"><div class="dob" aria-hidden="true"><div class="dob-flip"><div class="dob-frente"><img src="img/c-devolve.webp" alt="" loading="lazy"><div class="dob-painel"><em>CORINGA</em>A vez volta para quem te mandou.</div></div><div class="dob-verso"><em>CORINGA</em><span>A vez volta para quem te mandou.</span><small>AMIGO OU INIMIGO? SECRETO</small></div></div><span class="dob-tesoura">✂</span></div><div class="dob-lbl"><span class="l1">recorte na linha</span><span class="l2">dobre para trás</span><span class="l3">frente: só a arte</span><span class="l4">verso: a regra</span></div></div><figcaption><b>Recorte e dobre</b>Recorte na linha tracejada e dobre para trás: a regra fica no verso e só quem tira a carta lê.</figcaption></figure>
-<figure class="rv" data-foco=".05"><span class="pn">4</span><div class="pimg"><div class="leq" aria-hidden="true"><img class="q1" src="img/c-duelo.webp" alt="" loading="lazy"><img class="q3" src="img/c-sorte.webp" alt="" loading="lazy"><img class="q2" src="img/c-suavez.webp" alt="" loading="lazy"></div></div><figcaption><b>Jogue</b>O presente vai para o meio da roda e as cartas decidem o resto.</figcaption></figure>
-</div>
+<section class="sec" id="como">
+<div class="wrap" style="max-width:900px">
+<div class="cab rv"><h2>Como chega <em>na sua mesa</em></h2><p>Só precisa de impressora e tesoura. Em poucos minutos as cartas estão na mesa.</p></div>
+<ol class="como rv">
+<li><b>Receba</b><span>O kit chega no seu WhatsApp logo depois do pagamento.</span></li>
+<li><b>Imprima</b><span>Em casa ou na gráfica rápida. 4 folhas A4 fazem 12 cartas.</span></li>
+<li><b>Recorte e dobre</b><span>A regra fica no verso e só quem tira a carta lê.</span></li>
+<li><b>Jogue</b><span>O presente vai para o meio da roda e as cartas decidem o resto.</span></li>
+</ol>
 </div>
 </section>
 
@@ -524,7 +516,7 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
 <section class="sec">
 <div class="wrap" style="max-width:900px">
 <div class="cab rv"><h2>Dúvidas</h2></div>
-<div class="faq"><details><summary><span>É um produto físico?</span><span class="mais">+</span></summary><p>Não. É um kit digital: você recebe os PDFs e imprime em casa ou numa gráfica rápida.</p></details><details><summary><span>As fotos mostram o que eu recebo?</span><span class="mais">+</span></summary><p>As fotos são ilustrativas: mostram como os jogos ficam depois de impressos e recortados. Você recebe os arquivos em PDF para imprimir. Não vai caixa nem cartas impressas pelo correio.</p></details><details><summary><span>Como recebo?</span><span class="mais">+</span></summary><p>Direto no seu WhatsApp, logo depois do pagamento. O acesso também vai para o seu e-mail.</p></details><details><summary><span>Qual a diferença entre o Essencial e o Completo?</span><span class="mais">+</span></summary><p>O Essencial traz só o Amigo ou Inimigo? Secreto. O Completo traz ele e mais 8 jogos para a noite inteira, o guia com o cronograma e a versão econômica de tudo.</p></details><details><summary><span>Preciso de impressora colorida?</span><span class="mais">+</span></summary><p>Não. A versão econômica tem fundo branco e imprime bem até em preto e branco.</p></details><details><summary><span>Serve para quantas pessoas?</span><span class="mais">+</span></summary><p>De 4 a 30 pessoas, de todas as idades. O guia diz quanto imprimir.</p></details><details><summary><span>Funciona no amigo secreto dos amigos ou da firma?</span><span class="mais">+</span></summary><p>Funciona. O Amigo ou Inimigo? Secreto serve para qualquer amigo secreto (ou amigo oculto): família, amigos ou firma. Basta ter de 4 a 30 pessoas e um presente por pessoa.</p></details><details><summary><span>Tem brincadeira para as crianças?</span><span class="mais">+</span></summary><p>Tem. No Completo, a Caça ao Presente do Papai Noel leva as crianças por pistas rimadas pela casa até o presente escondido, e elas participam da maioria dos outros jogos junto com os adultos.</p></details><details><summary><span>Posso usar no próximo Natal?</span><span class="mais">+</span></summary><p>Sim. Os PDFs ficam com você: é só imprimir de novo.</p></details></div>
+<div class="faq"><details><summary><span>É um produto físico?</span><span class="mais">+</span></summary><p>Não. É um kit digital: você recebe os PDFs e imprime em casa ou numa gráfica rápida.</p></details><details><summary><span>As fotos mostram o que eu recebo?</span><span class="mais">+</span></summary><p>As fotos são ilustrativas: mostram como os jogos ficam depois de impressos e recortados. Você recebe os arquivos em PDF para imprimir. Não vai caixa nem cartas impressas pelo correio.</p></details><details><summary><span>Como recebo?</span><span class="mais">+</span></summary><p>Direto no seu WhatsApp, logo depois do pagamento. O acesso também vai para o seu e-mail.</p></details><details><summary><span>Qual a diferença entre o Essencial e o Completo?</span><span class="mais">+</span></summary><p>O Essencial traz só o Amigo ou Inimigo? Secreto. O Completo traz ele e mais 8 jogos para a noite inteira, o guia com o cronograma e a versão econômica de tudo.</p></details><details><summary><span>Preciso de impressora colorida?</span><span class="mais">+</span></summary><p>Não. A versão econômica tem fundo branco e imprime bem até em preto e branco.</p></details><details><summary><span>Serve para quantas pessoas?</span><span class="mais">+</span></summary><p>De 4 a 30 pessoas, de todas as idades. O guia diz quanto imprimir.</p></details></div>
 <div style="text-align:center;margin-top:34px"><a href="#oferta" class="btn" data-cta data-pos="faq">QUERO O MEU KIT DIVERSÃO DA CEIA</a></div>
 </div>
 </section>
@@ -561,7 +553,7 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
   /* barra do topo: a data e os dias para o Natal se atualizam sozinhos, de 1 a 25 de dezembro */
   (function(){var h=new Date(),d=h.getDate();if(h.getMonth()!==11||d>25)return;
    var f=25-d,t=f>1?'Faltam '+f+' dias para o Natal':f===1?'Falta 1 dia para o Natal':'É Natal!';
-   document.getElementById('dias').innerHTML='<b>Oferta só até hoje, '+('0'+d).slice(-2)+'/12!</b> '+t;})();
+   document.getElementById('dias').innerHTML='<b>'+t+'</b>';})();
 
   /* links de checkout: UTMs, fbclid e a variante seguem para a Lowify */
   var KEY='kc_qp';function qs(){var s=location.search;try{if(s&&s.length>1)sessionStorage.setItem(KEY,s);else s=sessionStorage.getItem(KEY)||''}catch(e){}return s||''}
@@ -572,12 +564,6 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
 
   /* eventos do pixel */
   function ev(n,extra){var o={lead:window.LEAD,tamanho:window.TAM};for(var k in extra)o[k]=extra[k];try{if(window.fbq)fbq('trackCustom',n,o);if(window.gtag)gtag('event',n,o)}catch(e){}}
-  /* identificação: cenas que todo mundo já viveu */
-  var cenas=document.querySelectorAll('.cena'),idN=document.getElementById('ident-n'),idEv=false;
-  cenas.forEach(function(c){c.setAttribute('aria-pressed','false');c.addEventListener('click',function(){var on=c.classList.toggle('on');c.setAttribute('aria-pressed',on?'true':'false');var n=document.querySelectorAll('.cena.on').length;idN.textContent=n?('Você marcou '+n+' de '+cenas.length+'.'):'';if(n&&!idEv){idEv=true;ev('Identificacao')}})});
-  var zap=document.getElementById('ident-zap');
-  zap.href='https://wa.me/?text='+encodeURIComponent('Olha isso para a nossa ceia de Natal: um jogo que transforma o amigo secreto em jogo 😂 '+location.origin+location.pathname);
-  zap.addEventListener('click',function(){ev('Compartilhar')});
   (function(){var n=0,t=setInterval(function(){if(window.fbq){clearInterval(t);try{fbq('track','ViewContent',{content_name:'Kit Ceia Inesquecivel',lead:window.LEAD,tamanho:window.TAM})}catch(e){}}else if(++n>40)clearInterval(t)},150)})();
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cta]');if(a)ev('CTA_click',{pos:a.dataset.pos});if(e.target.closest&&e.target.closest('.cfg-ck,#up-sim'))ev('CliqueCheckout',{plano:(e.target.closest('.cfg-ck')||{dataset:{ck:'oferta'}}).dataset.ck})},true);
   /* profundidade de rolagem e seções vistas (aparecem no Gerenciador de Eventos da Meta) */
@@ -591,6 +577,14 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
   if(CONFIG.clarity){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script",CONFIG.clarity)}
   var viu=false;new IntersectionObserver(function(es){if(!viu&&es[0].isIntersecting){viu=true;ev('ViuOferta')}},{threshold:.3}).observe(document.getElementById('oferta'));
 
+
+  /* seção "Na prática": só aparece quando existirem fotos reais (CONFIG.fotos) */
+  (function(){var n=CONFIG.fotos|0;if(n<1)return;
+    var leg=['O kit impresso, na sua mesa','Carta na mão, regra no verso','O presente roda a mesa','Chega no WhatsApp, imprime em casa','As crianças seguem as pistas','A mesa inteira rindo'];
+    var h='<div class="wrap" style="max-width:1000px"><div class="cab rv"><h2>Como fica <em>na prática</em></h2><p>Do jeito que ele chega na sua casa: impresso, recortado e na mesa da ceia.</p></div><div class="prat rv">';
+    for(var i=1;i<=n;i++)h+='<figure><img src="img/real-'+i+'.webp" alt="'+(leg[i-1]||'Kit Ceia Inesquecível na prática')+'" loading="lazy" onerror="this.closest(\'figure\').remove()"><figcaption>'+(leg[i-1]||'')+'</figcaption></figure>';
+    h+='</div></div>';var sec=document.createElement('section');sec.className='sec';sec.id='pratica';sec.innerHTML=h;
+    var of=document.getElementById('oferta');of.parentNode.insertBefore(sec,of)})();
   /* pop-up de quem clica no Essencial */
   var up=document.getElementById('up'),lite=document.querySelector('[data-ck="basico"]');
   /* com o pop-up ligado este botão não é link: o IC só conta quando a pessoa sai para o checkout */
@@ -634,7 +628,7 @@ var x=LEADS[L];document.getElementById('l-eb').textContent=x[0];document.getElem
   document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
 
   /* noite inteira */
-  document.getElementById('abre').addEventListener('click',function(){var tl=document.getElementById('tl');tl.classList.add('aberta');tl.querySelectorAll('.item.extra').forEach(function(i){io.observe(i)});ev('Noite_aberta');setTimeout(foco,50)});
+  var abreB=document.getElementById('abre');if(abreB)abreB.addEventListener('click',function(){var tl=document.getElementById('tl');tl.classList.add('aberta');tl.querySelectorAll('.item.extra').forEach(function(i){io.observe(i)});ev('Noite_aberta');setTimeout(foco,50)});
 
   /* prova social: aparece só quando houver pelo menos 1 print */
   var pv=document.getElementById('prova');if(pv&&!pv.querySelector('.slot img'))pv.style.display='none';
