@@ -559,9 +559,9 @@ var x=AD?ADS[AD]:LEADS[L];document.getElementById('l-eb').textContent=x[0];docum
   document.getElementById('up-dif').textContent=brl(CONFIG.precoOferta-CONFIG.precoBasico);
   document.querySelectorAll('.cfg-empresa').forEach(function(e){e.textContent=CONFIG.empresa?' · '+CONFIG.empresa:''});
 
-  /* barra do topo: a data e os dias para o Natal se atualizam sozinhos, de 1 a 25 de dezembro */
+  /* barra do topo: os dias até a ceia (24/12) se atualizam sozinhos, de 1 a 25 de dezembro */
   (function(){var h=new Date(),d=h.getDate();if(h.getMonth()!==11||d>25)return;
-   var f=25-d,t=f>1?'Faltam '+f+' dias para o Natal':f===1?'Falta 1 dia para o Natal':'É Natal!';
+   var f=24-d,t=f>1?'Faltam '+f+' dias para a ceia de Natal':f===1?'Falta 1 dia para a ceia de Natal':f===0?'A ceia de Natal é hoje!':'É Natal!';
    document.getElementById('dias').innerHTML='<b>'+t+'</b>';})();
 
   /* links de checkout: UTMs, fbclid e a variante seguem para a Lowify */
